@@ -2,6 +2,7 @@ package io.github.henriquewegner.customer_api.infrastructure.integration;
 
 import io.github.henriquewegner.customer_api.domain.model.Order;
 import io.github.henriquewegner.customer_api.ports.out.api.OrderServiceApi;
+import io.github.henriquewegner.customer_api.web.common.exceptions.ApiIntegrationException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
