@@ -1,8 +1,10 @@
 package io.github.henriquewegner.customer_api.web.common;
 
 
+import io.github.henriquewegner.customer_api.web.common.exceptions.ApiIntegrationException;
 import io.github.henriquewegner.customer_api.web.common.exceptions.DuplicatedRegistryException;
 import io.github.henriquewegner.customer_api.web.common.exceptions.InvalidFieldException;
+import io.github.henriquewegner.customer_api.web.common.exceptions.OrdersConflictException;
 import io.github.henriquewegner.customer_api.web.dto.response.ErrorResponse;
 import io.github.henriquewegner.customer_api.web.dto.response.SingleError;
 import jakarta.persistence.EntityNotFoundException;
@@ -44,6 +46,12 @@ public class GlobalExceptionHandler {
         return ErrorResponse.conflict(e.getMessage());
     }
 
+    @ExceptionHandler(OrdersConflictException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse handleOrdersConflictException(OrdersConflictException e) {
+        return ErrorResponse.conflict(e.getMessage());
+    }
+
     @ExceptionHandler(EntityNotFoundException.class)
     @ResponseStatus(HttpStatus.UNPROCESSABLE_ENTITY)
     public ErrorResponse handleEntityNotFoundException(EntityNotFoundException e) {
@@ -58,14 +66,12 @@ public class GlobalExceptionHandler {
                 List.of(new SingleError(e.getField(), e.getMessage())));
     }
 
-//    @ExceptionHandler(ApiException.class)
-//    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-//    public ErrorResponse handleApiExceptions(RuntimeException e){
-//        log.error("Unexpected error: {}", e);
-//        return new ErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR.value(),
-//                e.getMessage(),
-//                List.of());
-//    }
+    @ExceptionHandler(ApiIntegrationException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public ErrorResponse handleApiIntegrationException(ApiIntegrationException e){
+        log.error("Unexpected error: {}", e);
+        return ErrorResponse.internalError(e.getMessage());
+    }
 
     @ExceptionHandler(RuntimeException.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
