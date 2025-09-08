@@ -12,7 +12,6 @@ public interface CustomerUseCase {
 
     Optional<CustomerResponseDTO> findCustomer(String id);
 
-//    Optional<CustomerOrdersResponseDTO> findCustomerOrders(String id);
-
+    void deleteCustomer(String id);
 
 }

@@ -13,3 +13,28 @@ spring:
     properties:
       hibernate:
         format_sql: true
+  security:
+    oauth2:
+      client:
+        registration:
+          orders-client:
+            client-id: ${ORDERS_CLIENT_ID}
+            client-secret: ${ORDERS_CLIENT_SECRET}
+            authorization-grant-type: client_credentials
+            provider: my-auth-server
+        provider:
+          my-auth-server:
+            token-uri: http://localhost:9000/oauth2/token
+        resourceserver:
+          jwt:
+            jwk-set-uri: http://localhost:9000/.well-known/jwks.json
+
+security:
+  roles:
+    admin-access: ADMIN
+    user-access: USER
+    all-access: ADMIN,USER
+
+api:
+  url:
+    orders: ${ORDERS_API}

@@ -12,6 +12,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
@@ -43,7 +44,7 @@ public class CustomerController implements GenericController{
     }
 
     @GetMapping("{id}")
-//    @PreAuthorize("hasRole(@environment.getProperty('security.roles.admin-access'))")
+    @PreAuthorize("hasRole(@environment.getProperty('security.roles.admin-access'))")
     @Operation(summary = "Find", description="Find customer.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Customer found."),
@@ -58,36 +59,17 @@ public class CustomerController implements GenericController{
     }
 
     @DeleteMapping("{id}")
-//    @PreAuthorize("hasRole(@environment.getProperty('security.roles.admin-access'))")
+    @PreAuthorize("hasRole(@environment.getProperty('security.roles.admin-access'))")
     @Operation(summary = "Delete", description="Delete customer.")
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Customer found."),
-            @ApiResponse(responseCode = "404", description = "Customer not found."),
+            @ApiResponse(responseCode = "204", description = "Customer deleted."),
+            @ApiResponse(responseCode = "409", description = "Orders exist for this customer."),
     })
     public ResponseEntity<CustomerResponseDTO> deleteCustomer(@PathVariable String id){
-        log.info("Finding customer by id: {}", id);
-
-        return customerUseCase.findCustomer(id)
-                .map(ResponseEntity::ok)
-                .orElseGet(ResponseEntity.notFound()::build);
+        log.info("Deleting customer by id: {}", id);
+        customerUseCase.deleteCustomer(id);
+        return ResponseEntity.noContent().build();
     }
 
-
-
-//    @GetMapping("{id}/orders")
-////    @PreAuthorize("hasRole(@environment.getProperty('security.roles.admin-access'))")
-//    @Operation(summary = "Find Customer Orders", description="Find all customer orders.")
-//    @ApiResponses({
-//            @ApiResponse(responseCode = "200", description = "Customer orders found."),
-//            @ApiResponse(responseCode = "404", description = "Customer not found."),
-//    })
-//    public ResponseEntity<CustomerOrdersResponseDTO> findCustomerOrders(
-//            @PathVariable("id") String id){
-//
-//        return customerUseCase.findCustomerOrders(id)
-//                .map(ResponseEntity::ok)
-//                .orElseGet(ResponseEntity.notFound()::build);
-//
-//    }
 
 }

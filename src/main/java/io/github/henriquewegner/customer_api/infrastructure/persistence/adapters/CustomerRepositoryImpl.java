@@ -3,7 +3,7 @@ package io.github.henriquewegner.customer_api.infrastructure.persistence.adapter
 import io.github.henriquewegner.customer_api.domain.model.Customer;
 import io.github.henriquewegner.customer_api.infrastructure.persistence.entities.CustomerEntity;
 import io.github.henriquewegner.customer_api.infrastructure.persistence.repositories.CustomerRepositoryJpa;
-import io.github.henriquewegner.customer_api.ports.out.CustomerRepository;
+import io.github.henriquewegner.customer_api.ports.out.repository.CustomerRepository;
 import io.github.henriquewegner.customer_api.web.mapper.CustomerMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -32,6 +32,11 @@ public class CustomerRepositoryImpl implements CustomerRepository {
     @Override
     public Optional<CustomerEntity> findByEmail(String email) {
         return customerRepositoryJpa.findByEmail(email);
+    }
+
+    @Override
+    public void deleteById(String id) {
+        customerRepositoryJpa.deleteById(UUID.fromString(id));
     }
 
 
