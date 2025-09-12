@@ -1,6 +1,6 @@
 package io.github.henriquewegner.customer_api.infrastructure.integration;
 
-import io.github.henriquewegner.customer_api.domain.model.Order;
+import io.github.henriquewegner.customer_api.web.dto.response.OrderApiResponseDTO;
 import io.github.henriquewegner.customer_api.ports.out.api.OrderServiceApi;
 import io.github.henriquewegner.customer_api.web.common.exceptions.ApiIntegrationException;
 import lombok.RequiredArgsConstructor;
@@ -22,11 +22,11 @@ public class OrderServiceApiImpl implements OrderServiceApi {
     private final OAuth2ApiClient apiClient;
 
     @Override
-    public List<Order> findOrdersByCustomer(String id) {
+    public List<OrderApiResponseDTO> findOrdersByCustomer(String id) {
         try{
             return apiClient.callApi(CLIENT_REGISTRATION_ID,
                     ORDERS_API_URL + id,
-                    new ParameterizedTypeReference<List<Order>>() {});
+                    new ParameterizedTypeReference<List<OrderApiResponseDTO>>() {});
         }catch(RuntimeException e){
         throw new ApiIntegrationException("Orders API not available.");
     }

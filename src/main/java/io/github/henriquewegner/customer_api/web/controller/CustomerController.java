@@ -28,7 +28,7 @@ public class CustomerController implements GenericController{
     private final CustomerUseCase customerUseCase;
 
     @PostMapping
-//    @PreAuthorize("hasRole(@environment.getProperty('security.roles.admin-access'))")
+    @PreAuthorize("hasRole(@environment.getProperty('security.roles.admin-access'))")
     @Operation(summary = "Save", description="Save new customer.")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Registered with success."),
