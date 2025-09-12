@@ -11,7 +11,6 @@ import java.util.UUID;
 @Entity
 @Table(name = "customers")
 @Data
-@ToString(exclude = "orders")
 public class CustomerEntity {
 
     @Id

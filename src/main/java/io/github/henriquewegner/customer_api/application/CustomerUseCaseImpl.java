@@ -1,7 +1,7 @@
 package io.github.henriquewegner.customer_api.application;
 
 import io.github.henriquewegner.customer_api.domain.model.Customer;
-import io.github.henriquewegner.customer_api.domain.model.Order;
+import io.github.henriquewegner.customer_api.web.dto.response.OrderApiResponseDTO;
 import io.github.henriquewegner.customer_api.infrastructure.persistence.entities.CustomerEntity;
 import io.github.henriquewegner.customer_api.ports.in.CustomerUseCase;
 import io.github.henriquewegner.customer_api.ports.out.api.OrderServiceApi;
@@ -52,7 +52,7 @@ public class CustomerUseCaseImpl implements CustomerUseCase {
 
     @Override
     public void deleteCustomer(String id) {
-        List<Order> ordersList = orderServiceApi.findOrdersByCustomer(id);
+        List<OrderApiResponseDTO> ordersList = orderServiceApi.findOrdersByCustomer(id);
 
         if(ordersList.isEmpty()){
             customerRepository.deleteById(id);
